@@ -25,6 +25,25 @@ export function resolveMacAppStoreDestination(url: string | null | undefined): s
 export const macAppStoreDestination = resolveMacAppStoreDestination(macAppStoreUrl);
 export const isMacAppStoreLive = macAppStoreDestination !== macAppStoreFallbackUrl;
 
+// Release gates: flip each platform only after its App Store listing is publicly verified.
+export const releaseConfig: {
+  macRefreshAvailable: boolean;
+  iPhoneAppStoreUrl: string | null;
+  iPhoneAvailable: boolean;
+} = {
+  macRefreshAvailable: false,
+  iPhoneAppStoreUrl: null,
+  iPhoneAvailable: false,
+};
+
+export const iPhoneAppStoreDestination = resolveMacAppStoreDestination(releaseConfig.iPhoneAppStoreUrl);
+export const isIPhoneAppStoreLive =
+  releaseConfig.iPhoneAvailable && iPhoneAppStoreDestination !== macAppStoreFallbackUrl;
+
+export const iPhoneAvailabilityText = isIPhoneAppStoreLive
+  ? "Capehelm for iPhone is available on the App Store."
+  : "Capehelm for iPhone is in development for its first public release.";
+
 export const siteConfig = {
   name: "Capehelm",
   tagline: "Understand your money. Keep it yours.",
@@ -33,7 +52,7 @@ export const siteConfig = {
   version: "1.1.0",
   platforms: {
     macOS: "macOS 14 or later",
-    iOS: "No iPhone or iPad companion is currently offered",
+    iOS: iPhoneAvailabilityText,
   },
   download: {
     status: "available" as const,
