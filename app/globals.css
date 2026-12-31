@@ -870,3 +870,7 @@ h1 em, h2 em { color: #91b7ff; font-style: normal; }
 .release-card p, .release-companion p:not(.eyebrow) { margin: 0; color: #a8b5c6; line-height: 1.65; }
 .release-companion p:not(.eyebrow) { margin-top: 16px; }
 @media(max-width: 800px) { .release-card-grid { grid-template-columns: minmax(0, 1fr); } .release-card { padding: 20px; } .release-details { padding-block: 16px 32px; } }
+
+.hero-release-link { margin: 16px 0 0; font-size: 13px; line-height: 1.45; }
+.release-companion + .download-footer-cta { padding-block: 60px; }
+@media(max-width: 800px) { .release-companion + .download-footer-cta { padding-block: 36px; } }
