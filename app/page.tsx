@@ -1,7 +1,7 @@
 import { ProductScreenshot, type ProductScreenshotAsset } from "../components/ProductScreenshot";
 import { AppStoreLink, MacAppStoreBadge, ArrowIcon, PageShell, SiteLink } from "../components/SiteShell";
 import { createPageMetadata, defaultSocialTitle } from "../config/pageMetadata";
-import { siteAssetPath } from "../config/site";
+import { iPhoneAppStoreDestination, isIPhoneAppStoreLive, releaseConfig, siteAssetPath } from "../config/site";
 import {
   capehelmOrganizationStructuredData,
   capehelmSoftwareApplicationStructuredData,
@@ -255,11 +255,16 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="compact-cta section-shell">
+        <div><p className="eyebrow"><span /> Product updates</p><h2>{releaseConfig.macRefreshAvailable ? "A more refined Capehelm." : "The next chapter for Capehelm."}</h2></div>
+        <div><p>Follow our Mac chart and navigation refinements and the first iPhone companion release.</p><SiteLink className="text-link" href="/updates">Explore what’s new <ArrowIcon /></SiteLink></div>
+      </section>
+
       <section className="devices-section section-shell" id="devices">
-        <div className="section-intro centered"><p className="eyebrow"><span /> Made for Mac</p><h2>Your complete finance workspace, on your Mac.</h2><p>Capehelm’s current public product is focused on a full native Mac experience.</p></div>
+        <div className="section-intro centered"><p className="eyebrow"><span /> Made for Mac</p><h2>Your complete finance workspace, on your Mac.</h2><p>The complete native Mac experience, with a focused iPhone companion.</p></div>
         <div className="device-facts">
           <article><span>Mac</span><h3>Your complete finance workspace.</h3><p>Budget, Forecast, Trends, Net Worth, Retirement, imports and full document management stay together on your Mac.</p><SiteLink className="text-link" href="/personal-finance-for-mac">Why Capehelm is built for Mac <ArrowIcon /></SiteLink></article>
-          <article><span>iPhone and iPad</span><h3>Capehelm is focused on Mac.</h3><p>Capehelm is available for macOS. An iPhone or iPad companion is not currently offered.</p></article>
+          <article><span>iPhone</span><h3>{isIPhoneAppStoreLive ? "Your financial picture on iPhone." : "Coming to iPhone."}</h3><p>A focused companion for your plan and wealth picture. One Capehelm subscription covers Mac and iPhone once both apps are available.</p>{isIPhoneAppStoreLive ? <SiteLink className="text-link" href={iPhoneAppStoreDestination}>Download for iPhone <ArrowIcon /></SiteLink> : <SiteLink className="text-link" href="/updates#iphone">About the iPhone companion <ArrowIcon /></SiteLink>}</article>
         </div>
       </section>
 
