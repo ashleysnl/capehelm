@@ -1,3 +1,5 @@
+import { isIPhoneAppStoreLive } from "../config/site";
+
 export type FaqEntry = {
   id: string;
   question: string;
@@ -90,7 +92,9 @@ export const faqEntries: readonly FaqEntry[] = [
     id: "iphone-ipad",
     question: "Is Capehelm available on iPhone or iPad?",
     answer: [
-      "Capehelm is available for macOS through the Mac App Store. An iPhone or iPad companion is not currently offered.",
+      "Capehelm is available for macOS through the Mac App Store.",
+      isIPhoneAppStoreLive ? "The Capehelm iPhone companion is available on the App Store." : "The first public iPhone companion release is being prepared.",
+      "One Capehelm subscription covers Mac and iPhone once both apps are available. The Mac remains the complete finance workspace. No separate iPad release is announced.",
     ],
   },
   {
