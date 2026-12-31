@@ -5,6 +5,13 @@ import test from "node:test";
 import { productionOrigin, supportArticlePages } from "./seo-page-data.mjs";
 const pages = [
   {
+    route: "/updates",
+    file: "updates.html",
+    title: "What\'s New in Capehelm | Product Updates",
+    description: "Follow Capehelm\'s Mac experience refinements and first iPhone companion release, including visual progress, clearer trends, and focused navigation.",
+    canonical: `${productionOrigin}/updates`,
+  },
+  {
     route: "/",
     file: "index.html",
     title: "Personal Finance App for Mac | Capehelm",
