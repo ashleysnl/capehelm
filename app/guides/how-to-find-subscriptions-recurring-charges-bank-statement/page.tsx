@@ -330,6 +330,8 @@ export default function RecurringChargesGuide() {
         </div>
 
         <div className="section-shell">
+          <p>Once you have identified less-frequent charges, use our <SiteLink href="/guides/sinking-funds-annual-bills-canada">guide to sinking funds for annual bills</SiteLink> to calculate savings before each renewal is due.</p>
+
           <GuideCta
             eyebrow="Capehelm · Local transaction analysis"
             title="See recurring spending in the rest of your financial picture."

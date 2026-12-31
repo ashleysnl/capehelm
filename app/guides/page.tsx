@@ -4,7 +4,7 @@ import { createPageMetadata } from "../../config/pageMetadata";
 export const metadata = createPageMetadata({
   title: "Personal Finance Guides | Capehelm",
   description:
-    "Practical Capehelm guides to household spending, inflation, subscriptions, net worth, transaction analysis, budgeting, cash-flow forecasting and local-first personal finance.",
+    "Practical Capehelm guides to household spending, inflation, subscriptions, sinking funds, net worth, transaction analysis, budgeting, cash-flow forecasting and local-first personal finance.",
   path: "/guides",
 });
 
@@ -27,11 +27,26 @@ export default function GuidesPage() {
         <div className="guides-list">
           <article className="guide-index-card">
             <div className="guide-index-meta">
+              <span>Annual bills · Savings planning</span>
+              <time dateTime="2026-12-31">December 31, 2026</time>
+            </div>
+            <div>
+              <h2 id="latest-guide-title">Sinking Funds in Canada: Budget for Annual Bills Before They’re Due</h2>
+              <p>Give irregular expenses a regular place in your budget, with a worked example that accounts for the actual due dates of insurance, registration and property tax.</p>
+              <SiteLink className="text-link" href="/guides/sinking-funds-annual-bills-canada">Read the guide <ArrowIcon /></SiteLink>
+            </div>
+            <div className="guide-index-visual" aria-hidden="true">
+              <span>Bill date</span><i>→</i><span>Save gradually</span><i>→</i><span>Ready to pay</span>
+            </div>
+          </article>
+
+          <article className="guide-index-card">
+            <div className="guide-index-meta">
               <span>Household planning · Privacy</span>
               <time dateTime="2026-11-02">November 2, 2026</time>
             </div>
             <div>
-              <h2 id="latest-guide-title">How to Share a Household Money Picture Without Sharing Bank Passwords</h2>
+              <h2>How to Share a Household Money Picture Without Sharing Bank Passwords</h2>
               <p>Build a focused view of shared bills, spending and near-term cash flow while each person keeps control of their own banking access.</p>
               <SiteLink className="text-link" href="/guides/share-household-finances-without-bank-passwords">Read the guide <ArrowIcon /></SiteLink>
             </div>

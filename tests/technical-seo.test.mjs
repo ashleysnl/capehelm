@@ -25,8 +25,17 @@ const pages = [
     file: "guides.html",
     title: "Personal Finance Guides | Capehelm",
     description:
-      "Practical Capehelm guides to household spending, inflation, subscriptions, net worth, transaction analysis, budgeting, cash-flow forecasting and local-first personal finance.",
+      "Practical Capehelm guides to household spending, inflation, subscriptions, sinking funds, net worth, transaction analysis, budgeting, cash-flow forecasting and local-first personal finance.",
     canonical: `${productionOrigin}/guides`,
+  },
+  {
+    route: "/guides/sinking-funds-annual-bills-canada",
+    file: "guides/sinking-funds-annual-bills-canada.html",
+    title: "Sinking Funds in Canada: Budget for Annual Bills Before They’re Due | Capehelm",
+    description:
+      "Plan annual insurance, property tax and other irregular bills in Canada with sinking funds, a monthly or biweekly savings schedule, and a worked catch-up example.",
+    openGraphType: "article",
+    canonical: `${productionOrigin}/guides/sinking-funds-annual-bills-canada`,
   },
   {
     route: "/guides/share-household-finances-without-bank-passwords",

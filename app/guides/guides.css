@@ -389,3 +389,9 @@
   .guide-cta { padding: 42px 22px; border-radius: 18px; }
   .guide-cta .button { width: 100%; white-space: normal; }
 }
+
+/* Preserve complete bill schedules on the narrowest phones. */
+@media (max-width: 360px) {
+  .guide-sinking-funds-table .guide-budget-table th,
+  .guide-sinking-funds-table .guide-budget-table td { padding-inline: 9px; }
+}
