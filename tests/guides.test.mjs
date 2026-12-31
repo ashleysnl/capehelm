@@ -407,3 +407,24 @@ test("recurring-charges metadata and Article schema describe the canonical artic
   assert.equal(schema.author.name, "Ashley Skinner");
   assert.equal(schema.publisher.name, "Capehelm");
 });
+
+test("sinking funds guide is discoverable with actionable example and canonical metadata", async () => {
+  const route = "/guides/sinking-funds-annual-bills-canada";
+  const index = await readBuiltPage("guides.html");
+  const html = await readBuiltPage(route.slice(1) + ".html");
+  const recurring = await readBuiltPage("guides/how-to-find-subscriptions-recurring-charges-bank-statement.html");
+  assert.match(index, new RegExp(`href="${route}"`));
+  assert.match(recurring, new RegExp(`href="${route}"`));
+  assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) ?? []).length, 1);
+  assert.match(html, /Sinking Funds in Canada/);
+  assert.match(html, /2026-12-31/);
+  assert.match(html, /fictional household/i);
+  assert.match(html, /\$3,960/);
+  assert.match(html, /\$550/);
+  assert.match(html, /\$46\.16/);
+  assert.match(html, /canada\.ca\/en\/financial-consumer-agency\/services\/savings-investments\/setting-up-emergency-funds\.html/);
+  assert.match(html, /statcan\.gc\.ca\/n1\/daily-quotidien\/261116\/dq261116a-eng\.htm/);
+  assert.match(html, new RegExp(`rel="canonical" href="https://capehelm\\.com${route}"`));
+  assert.match(html, /"@type":"Article"/);
+  assert.match(html, /does not automatically reserve money/);
+});
