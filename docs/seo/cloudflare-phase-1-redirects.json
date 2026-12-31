@@ -47,7 +47,7 @@
       {
         "ref": "capehelm_known_html",
         "description": "capehelm_known_html",
-        "expression": "(http.host in {\"capehelm.com\" \"www.capehelm.com\"}) and (http.request.uri.path in {\"/features.html\" \"/why-capehelm.html\" \"/guides.html\" \"/guides/budget-vs-cash-flow-forecast.html\" \"/guides/do-personal-finance-apps-need-bank-access.html\" \"/guides/how-to-forecast-personal-cash-flow-14-days.html\" \"/guides/how-to-analyze-bank-transactions-csv.html\" \"/guides/how-to-track-net-worth-without-bank-connections.html\" \"/guides/how-to-find-subscriptions-recurring-charges-bank-statement.html\" \"/faq.html\" \"/privacy.html\" \"/support.html\" \"/support/getting-started/create-finance-document.html\" \"/support/getting-started/open-finance-document.html\" \"/support/getting-started/import-transactions.html\" \"/support/getting-started/review-categories.html\" \"/support/getting-started/setup-budget.html\" \"/support/getting-started/use-forecast.html\" \"/support/getting-started/back-up-capehelm.html\" \"/support/troubleshooting/csv-will-not-import.html\" \"/support/troubleshooting/finance-document-will-not-open.html\" \"/support/troubleshooting/restore-purchases.html\" \"/support/troubleshooting/subscription-access.html\" \"/support/troubleshooting/backup-and-restore.html\" \"/support/troubleshooting/moving-renaming-finance-document.html\" \"/support/troubleshooting/remembered-document-issues.html\" \"/download.html\" \"/personal-finance-for-mac.html\" \"/cash-flow-forecast.html\" \"/private-personal-finance.html\" \"/csv-bank-statement-import.html\" \"/guides/compare-household-spending-year-over-year-canada.html\" \"/guides/holiday-budget-cash-flow-plan-canada.html\" \"/guides/share-household-finances-without-bank-passwords.html\" \"/guides/sinking-funds-annual-bills-canada.html\"})",
+        "expression": "(http.host in {\"capehelm.com\" \"www.capehelm.com\"}) and (http.request.uri.path in {\"/features.html\" \"/why-capehelm.html\" \"/guides.html\" \"/guides/budget-vs-cash-flow-forecast.html\" \"/guides/do-personal-finance-apps-need-bank-access.html\" \"/guides/how-to-forecast-personal-cash-flow-14-days.html\" \"/guides/how-to-analyze-bank-transactions-csv.html\" \"/guides/how-to-track-net-worth-without-bank-connections.html\" \"/guides/how-to-find-subscriptions-recurring-charges-bank-statement.html\" \"/faq.html\" \"/privacy.html\" \"/support.html\" \"/support/getting-started/create-finance-document.html\" \"/support/getting-started/open-finance-document.html\" \"/support/getting-started/import-transactions.html\" \"/support/getting-started/review-categories.html\" \"/support/getting-started/setup-budget.html\" \"/support/getting-started/use-forecast.html\" \"/support/getting-started/back-up-capehelm.html\" \"/support/troubleshooting/csv-will-not-import.html\" \"/support/troubleshooting/finance-document-will-not-open.html\" \"/support/troubleshooting/restore-purchases.html\" \"/support/troubleshooting/subscription-access.html\" \"/support/troubleshooting/backup-and-restore.html\" \"/support/troubleshooting/moving-renaming-finance-document.html\" \"/support/troubleshooting/remembered-document-issues.html\" \"/download.html\" \"/personal-finance-for-mac.html\" \"/cash-flow-forecast.html\" \"/private-personal-finance.html\" \"/csv-bank-statement-import.html\" \"/guides/compare-household-spending-year-over-year-canada.html\" \"/guides/holiday-budget-cash-flow-plan-canada.html\" \"/guides/share-household-finances-without-bank-passwords.html\" \"/guides/sinking-funds-annual-bills-canada.html\" \"/private-personal-finance/page\" \"/guides/how-to-track-net-worth-without-bank-connections/page\" \"/privacy/page\" \"/features/page\" \"/guides/share-household-finances-without-bank-passwords/page\"})",
         "action": "redirect",
         "enabled": true,
         "action_parameters": {
@@ -115,6 +115,22 @@
       ],
       "validation": "Cloudflare dashboard validated each of the three existing rules before saving; all remain enabled with the original order and query-string preservation. Each new alias returned HTTP 301 directly to the exact canonical URL with ?seo_check=1 preserved before deployment.",
       "rollback": "Remove only these three article aliases from their existing rule expressions; leave all other aliases and rules intact."
+    }
+  ],
+  "source_page_alias_updates": [
+    {
+      "date": "2026-12-31",
+      "rule": "capehelm_known_html",
+      "aliases_added": [
+        "/private-personal-finance/page",
+        "/guides/how-to-track-net-worth-without-bank-connections/page",
+        "/privacy/page",
+        "/features/page",
+        "/guides/share-household-finances-without-bank-passwords/page"
+      ],
+      "reason": "Five actual Google Search Console Not found (404) examples from the Dec 27 data refresh correspond to real public routes and Vinext generated source-page identifiers. No wildcard redirect.",
+      "validation": "Cloudflare dashboard rule validation passed; rule remained enabled at original position. All five returned exact HTTP 301 canonicals with ?seo_check=1 preserved; unknown /page, /month and /year still return HTTP 404.",
+      "rollback": "Remove only these five aliases from the existing rule expression."
     }
   ]
 }

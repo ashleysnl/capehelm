@@ -95,6 +95,7 @@ type ArticleStructuredDataInput = {
   description: string;
   path: string;
   datePublished: string;
+  dateModified?: string;
 };
 
 export function createArticleStructuredData({
@@ -102,6 +103,7 @@ export function createArticleStructuredData({
   description,
   path,
   datePublished,
+  dateModified,
 }: ArticleStructuredDataInput) {
   const url = `${productionSiteUrl}${path}`;
 
@@ -114,6 +116,7 @@ export function createArticleStructuredData({
     url,
     mainEntityOfPage: url,
     datePublished,
+    ...(dateModified ? { dateModified } : {}),
     image: socialImageUrl,
     author: {
       "@type": "Person",

@@ -91,9 +91,9 @@ const pages = [
   {
     route: "/guides/how-to-analyze-bank-transactions-csv",
     file: "guides/how-to-analyze-bank-transactions-csv.html",
-    title: "How to Analyze Your Bank Transactions From a CSV File | Capehelm",
+    title: "How to Analyze Bank Transactions From a CSV File | Capehelm",
     description:
-      "Learn how to analyze bank transactions from a CSV file, clean merchant names, categorize spending, identify recurring expenses, and avoid double-counting transfers.",
+      "Learn how to analyze bank transactions from a CSV file: clean merchant names, categorize spending, find recurring expenses and avoid double counting.",
     canonical: `${productionOrigin}/guides/how-to-analyze-bank-transactions-csv`,
   },
   {
@@ -107,9 +107,9 @@ const pages = [
   {
     route: "/guides/how-to-find-subscriptions-recurring-charges-bank-statement",
     file: "guides/how-to-find-subscriptions-recurring-charges-bank-statement.html",
-    title: "How to Find Subscriptions and Recurring Charges on Your Bank Statement | Capehelm",
+    title: "Find Subscriptions & Recurring Bank Charges | Capehelm",
     description:
-      "Learn how to find subscriptions and recurring charges on bank or credit-card statements, spot forgotten renewals, calculate annual cost, and audit recurring spending without linking your bank account.",
+      "Find subscriptions and recurring charges on bank and credit-card statements. Spot annual renewals, calculate costs and organize a private spending audit.",
     canonical: `${productionOrigin}/guides/how-to-find-subscriptions-recurring-charges-bank-statement`,
   },
   {

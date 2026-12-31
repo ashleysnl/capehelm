@@ -68,7 +68,7 @@
 .guide-section-number { margin-bottom: 14px !important; color: #7fa7e6; font-size: 11px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
 .guide-prose h2, .guide-product-fit h2 { margin: 0 0 30px; color: #f1f5fb; font-size: clamp(36px,4.6vw,56px); line-height: 1.06; letter-spacing: -.045em; font-weight: 620; }
 .guide-prose h3 { margin: 58px 0 20px; color: #e9eff7; font-size: clamp(24px,3vw,32px); line-height: 1.15; letter-spacing: -.03em; }
-.guide-budget-table-wrap { margin: 38px 0 42px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.018); }
+.guide-budget-table-wrap { margin: 38px 0 42px; overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.018); }
 .guide-budget-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .guide-budget-table caption { padding: 18px 22px; color: #8192a8; border-bottom: 1px solid var(--line); font-size: 11px; text-align: left; letter-spacing: .1em; text-transform: uppercase; }
 .guide-budget-table th, .guide-budget-table td { padding: 15px 22px; border-bottom: 1px solid rgba(255,255,255,.055); }
@@ -395,3 +395,6 @@
   .guide-sinking-funds-table .guide-budget-table th,
   .guide-sinking-funds-table .guide-budget-table td { padding-inline: 9px; }
 }
+
+.guide-prose .guide-quick-answer { margin-top: 0; }
+.guide-quick-answer > p:last-child { margin-bottom: 0; }

@@ -146,6 +146,7 @@ export default function CsvBankStatementImportPage() {
           { href: "/private-personal-finance", label: "Why local import matters", description: "Understand the privacy and control boundary around statement files." },
           { href: "/cash-flow-forecast", label: "Connect actuals to the plan", description: "Learn how Forecast Coverage reviews expected and imported activity." },
           { href: "/faq#csv-imports", label: "Read the import FAQ", description: "Find the concise answer about institutions, mapping and local storage." },
+          { href: "/guides/how-to-analyze-bank-transactions-csv", label: "Analyze bank statement CSVs", description: "Follow a practical process for cleaning, categorizing and comparing your transactions." },
         ]} />
 
         <LandingCta

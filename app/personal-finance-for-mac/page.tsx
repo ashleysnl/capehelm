@@ -124,6 +124,7 @@ export default function PersonalFinanceForMacPage() {
           { href: "/cash-flow-forecast", label: "Plan the next 14 days", description: "Understand Capehelm’s household cash-flow Forecast." },
           { href: "/private-personal-finance", label: "Explore local-first privacy", description: "See what stays local and what limited network activity remains." },
           { href: "/csv-bank-statement-import", label: "Follow the CSV workflow", description: "Learn how statement files become reviewed transactions." },
+          { href: "/guides/how-to-find-subscriptions-recurring-charges-bank-statement", label: "Find recurring charges in your statements", description: "Review monthly and annual obligations so you know what is already committed." },
         ]} />
 
         <LandingCta

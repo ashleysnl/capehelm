@@ -10,15 +10,18 @@ import {
 const articlePath = "/guides/how-to-find-subscriptions-recurring-charges-bank-statement";
 const articleTitle = "How to Find Subscriptions and Recurring Charges on Your Bank Statement";
 const articleDescription =
-  "Learn how to find subscriptions and recurring charges on bank or credit-card statements, spot forgotten renewals, calculate annual cost, and audit recurring spending without linking your bank account.";
+  "Find subscriptions and recurring charges on bank and credit-card statements. Spot annual renewals, calculate costs and organize a private spending audit.";
 const datePublished = "2026-10-01";
 
+const dateModified = "2026-12-31";
+
 export const metadata = createPageMetadata({
-  title: `${articleTitle} | Capehelm`,
+  title: "Find Subscriptions & Recurring Bank Charges | Capehelm",
   description: articleDescription,
   path: articlePath,
   openGraphType: "article",
   publishedTime: datePublished,
+  modifiedTime: dateModified,
 });
 
 export const dynamic = "force-static";
@@ -28,6 +31,7 @@ const articleStructuredData = createArticleStructuredData({
   description: articleDescription,
   path: articlePath,
   datePublished,
+  dateModified,
 });
 
 const sampleSubscriptions = [
@@ -65,10 +69,12 @@ export default function RecurringChargesGuide() {
           <div className="guide-byline">
             <span>By Ashley Skinner</span>
             <time dateTime={datePublished}>October 1, 2026</time>
+            <span>Updated <time dateTime={dateModified}>December 31, 2026</time></span>
           </div>
         </header>
 
         <div className="guide-prose">
+          <aside className="guide-quick-answer"><strong>Quick answer: how can I see my recurring payments?</strong><p>Review at least three months of debit and credit-card statements, then use up to twelve months to catch yearly renewals. Group transactions by merchant, compare repeated charges and payment intervals, and verify unclear processor names in the relevant service account. A card statement alone won’t identify every subscription.</p><p>Jump to <SiteLink href="#patterns-title">how to spot recurring charges</SiteLink>, <SiteLink href="#merchant-title">unfamiliar merchant names</SiteLink> or <SiteLink href="#tracker-title">build a recurring payment tracker</SiteLink>.</p></aside>
           <p className="guide-lede">
             If you are trying to find subscriptions on a bank statement, the goal is not to search for the word “subscription.” The goal is to find <strong>payments that repeat</strong>.
           </p>

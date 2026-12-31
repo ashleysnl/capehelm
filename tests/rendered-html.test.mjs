@@ -122,8 +122,8 @@ test("homepage pricing section communicates the current subscriptions and introd
   assert.match(pricing, /Eligible new subscribers/);
   assert.match(pricing, /two-month introductory free trial/);
   assert.match(pricing, /available with either Capehelm subscription option, subject to Apple eligibility/);
-  assert.match(pricing, /Monthly[\s\S]*US\$[\s\S]*4\.99[\s\S]*\/month/);
-  assert.match(pricing, /Annual[\s\S]*US\$[\s\S]*49\.99[\s\S]*\/year/);
+  assert.match(pricing, /Monthly[\s\S]*US\$[\s\S]*4\.99[\s\S]*per month/);
+  assert.match(pricing, /Annual[\s\S]*US\$[\s\S]*49\.99[\s\S]*per year/);
   assert.match(pricing, /Monthly and Annual unlock the same Capehelm features/);
   assert.match(pricing, /purchased, renewed, cancelled, restored and managed through Apple/);
   assert.match(pricing, /Pricing may vary by storefront, region, currency and applicable taxes/);

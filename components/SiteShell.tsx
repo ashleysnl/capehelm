@@ -112,6 +112,7 @@ export function SiteFooter({ showBadge = true }: { showBadge?: boolean }) {
           <SiteLink href="/faq">FAQ</SiteLink>
           <SiteLink href="/privacy">Privacy</SiteLink>
           <SiteLink href="/support">Support</SiteLink>
+          <SiteLink href="/download">Mac download and requirements</SiteLink>
           <AppStoreLink>Mac App Store</AppStoreLink>
           <a href="mailto:support@capehelm.com">Email support</a>
         </nav>

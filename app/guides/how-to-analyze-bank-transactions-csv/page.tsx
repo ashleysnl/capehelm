@@ -16,15 +16,18 @@ import {
 const articlePath = "/guides/how-to-analyze-bank-transactions-csv";
 const articleTitle = "How to Analyze Your Bank Transactions From a CSV File";
 const articleDescription =
-  "Learn how to analyze bank transactions from a CSV file, clean merchant names, categorize spending, identify recurring expenses, and avoid double-counting transfers.";
+  "Learn how to analyze bank transactions from a CSV file: clean merchant names, categorize spending, find recurring expenses and avoid double counting.";
 const datePublished = "2026-09-30";
 
+const dateModified = "2026-12-31";
+
 export const metadata = createPageMetadata({
-  title: `${articleTitle} | Capehelm`,
+  title: "How to Analyze Bank Transactions From a CSV File | Capehelm",
   description: articleDescription,
   path: articlePath,
   openGraphType: "article",
   publishedTime: datePublished,
+  modifiedTime: dateModified,
 });
 
 export const dynamic = "force-static";
@@ -34,6 +37,7 @@ const articleStructuredData = createArticleStructuredData({
   description: articleDescription,
   path: articlePath,
   datePublished,
+  dateModified,
 });
 
 const sampleTransactions = [
@@ -86,11 +90,13 @@ export default function AnalyzeBankTransactionsCsvGuide() {
           <div className="guide-byline">
             <span>By Ashley Skinner</span>
             <time dateTime={datePublished}>September 30, 2026</time>
+            <span>Updated <time dateTime={dateModified}>December 31, 2026</time></span>
           </div>
           <CsvAnalysisProcessStrip />
         </header>
 
         <div className="guide-prose">
+          <aside className="guide-quick-answer"><strong>Quick answer: how do I analyze bank transactions?</strong><p>Export each account’s transactions as CSV, keep an untouched copy, normalize dates and amounts, group merchants into consistent categories, and exclude transfers and card repayments from spending totals. Compare categories by month and check the results against your statements. Use a local spreadsheet or finance app; do not upload private records to an unknown analyzer.</p><p>Jump to <SiteLink href="#export-title">export transactions</SiteLink>, <SiteLink href="#categorize-title">categorize spending</SiteLink> or <SiteLink href="#transfers-title">avoid counting transfers twice</SiteLink>.</p></aside>
           <p className="guide-lede">Most of us generate a surprisingly detailed financial record without thinking much about it.</p>
           <div className="guide-scenario">
             <ul>
