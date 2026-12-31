@@ -32,7 +32,7 @@ export default function UpdatesPage() {
 
       <section className="section-shell release-details" id="mac-update" aria-labelledby="mac-update-title">
         <div className="section-intro">
-          <p className="eyebrow"><span /> {releaseConfig.macRefreshAvailable ? "Available on Mac" : "Upcoming Mac update"}</p>
+          <p className="eyebrow"><span /> {releaseConfig.macRefreshAvailable ? "Available on Mac · 1.1.1" : "Upcoming Mac update"}</p>
           <h2 id="mac-update-title">Clarity in motion.</h2>
           <p>{releaseConfig.macRefreshAvailable ? "The Mac update brings a more cohesive experience to the full financial workspace." : "The next Mac update is designed to bring a more cohesive experience to the full financial workspace."}</p>
         </div>
@@ -49,9 +49,9 @@ export default function UpdatesPage() {
 
       <section className="compact-cta section-shell release-companion" id="iphone" aria-labelledby="iphone-release-title">
         <div>
-          <p className="eyebrow"><span /> {isIPhoneAppStoreLive ? "First public iPhone release" : "Coming to iPhone"}</p>
+          <p className="eyebrow"><span /> {isIPhoneAppStoreLive ? "First public iPhone release · 1.1.0" : "Coming to iPhone"}</p>
           <h2 id="iphone-release-title">Your financial picture, close at hand.</h2>
-          <p>A focused iPhone companion for reviewing your plan and following your wealth picture. The Mac remains your complete financial workspace.</p>
+          <p>A focused iPhone companion for reviewing your plan and following your wealth picture. The Mac remains your complete financial workspace. One Capehelm subscription covers both platforms once both apps are available.</p>
           <p>{isIPhoneAppStoreLive ? "Capehelm for iPhone is available on the App Store." : "The iPhone companion is being prepared for its first public release. A download link will be added once the App Store listing is available."}</p>
         </div>
         <div>
