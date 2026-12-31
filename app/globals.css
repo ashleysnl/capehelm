@@ -874,3 +874,25 @@ h1 em, h2 em { color: #91b7ff; font-style: normal; }
 .hero-release-link { margin: 16px 0 0; font-size: 13px; line-height: 1.45; }
 .release-companion + .download-footer-cta { padding-block: 60px; }
 @media(max-width: 800px) { .release-companion + .download-footer-cta { padding-block: 36px; } }
+
+/* Release imagery: preserve actual captured proportions and prioritize readability. */
+.release-gallery-intro { margin-top: 42px; }
+.release-gallery-intro p:not(.eyebrow) { color: #a8b5c6; margin: 0 0 20px; }
+.release-gallery { display: grid; gap: 18px; }
+.release-gallery-mac { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.release-gallery-mac .release-shot:first-child { grid-column: 1 / -1; }
+.release-gallery-phone { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.release-shot { margin: 0; min-width: 0; border: 1px solid rgba(111,158,232,.24); border-radius: 14px; overflow: hidden; background: #08101f; }
+.release-shot img { display: block; width: 100%; height: auto; }
+.release-shot figcaption { color: #dce8fa; font-weight: 650; font-size: 13px; padding: 12px 16px; border-top: 1px solid rgba(111,158,232,.17); }
+.release-gallery-phone .release-shot img { max-width: 290px; margin: auto; }
+.release-phone-preview { padding-block: 66px 24px; }
+.release-phone-preview + .download-footer-cta { padding-block: 60px; }
+@media(max-width: 800px) {
+  .release-gallery-mac { grid-template-columns: minmax(0,1fr); }
+  .release-gallery-phone { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .release-gallery-intro { margin-top: 32px; }
+  .release-phone-preview { padding-block: 42px 12px; }
+  .release-phone-preview + .download-footer-cta { padding-block: 36px; }
+  .release-shot figcaption { padding: 10px; font-size: 12px; }
+}

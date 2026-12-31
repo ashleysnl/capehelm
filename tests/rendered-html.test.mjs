@@ -323,3 +323,15 @@ test("download page provides a complete live Mac App Store handoff", async () =>
   assert.match(html, isIPhoneAppStoreLive ? /First public iPhone release · 1\.1\.0/ : /Coming to iPhone/);
   if (!isIPhoneAppStoreLive) assert.doesNotMatch(html, /Download for iPhone/);
 });
+
+test("release page shows the seven real, dimensioned fictional screenshots with descriptive alt text", async () => {
+  const html = await render("/updates");
+  for (const image of ["mac-dashboard", "mac-budget", "mac-net-worth", "iphone-forecast", "iphone-plan", "iphone-wealth", "iphone-retirement"]) {
+    const tag = html.match(new RegExp('<img[^>]+/product/release/' + image + '\\.webp[^>]*>'))?.[0];
+    assert.ok(tag, image);
+    assert.match(tag, /alt="[^"]+fictional[^"]+"/i);
+    assert.match(tag, /width="(?:1440|690)"/);
+    assert.match(tag, /height="(?:932|1500)"/);
+    await readFile(new URL("../dist/client/product/release/" + image + ".webp", import.meta.url));
+  }
+});

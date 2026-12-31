@@ -1,6 +1,6 @@
 import { AppStoreLink, ArrowIcon, PageShell, SiteLink } from "../../components/SiteShell";
 import { createPageMetadata } from "../../config/pageMetadata";
-import { iPhoneAppStoreDestination, isIPhoneAppStoreLive, releaseConfig } from "../../config/site";
+import { iPhoneAppStoreDestination, isIPhoneAppStoreLive, releaseConfig, siteAssetPath } from "../../config/site";
 
 export const metadata = createPageMetadata({
   title: "What's New in Capehelm | Product Updates",
@@ -15,6 +15,33 @@ const improvements = [
   { number: "02", title: "Read the story behind the numbers.", body: "Smoother three-month Category trends connect the actual data points. Refined charts make it easier to scan your spending and financial progress at a glance." },
   { number: "03", title: "Return to the work that matters.", body: "Navigation, chart presentation and visual consistency have been refined across the finance workspace, with an emphasis on responsive interactions." },
 ];
+
+const macScreens = [
+  { file: "mac-dashboard", title: "Dashboard", alt: "Capehelm for Mac Dashboard with a fictional December financial overview, spending pace, financial progress and Capehelm Guide." },
+  { file: "mac-budget", title: "Budget Health", alt: "Capehelm Mac Budget Health showing fictional spending progress bars, budget groups and monthly totals." },
+  { file: "mac-net-worth", title: "Net Worth", alt: "Capehelm Mac Net Worth with fictional asset and liability totals, net-worth history and account movements." },
+];
+
+const phoneScreens = [
+  { file: "iphone-forecast", title: "Forecast", alt: "Capehelm for iPhone Forecast with fictional safe-to-spend, checking and credit balances, and 14-day outlook." },
+  { file: "iphone-plan", title: "Plan", alt: "Capehelm for iPhone Plan with a fictional December monthly remainder, income, expenditures and budget progress." },
+  { file: "iphone-wealth", title: "Wealth", alt: "Capehelm for iPhone Wealth with fictional net worth, assets, liabilities and net-worth history." },
+  { file: "iphone-retirement", title: "Retirement", alt: "Capehelm for iPhone Retirement with fictional conservative, expected and optimistic projections." },
+];
+
+function ReleaseGallery({ screens, phone = false }: { screens: typeof macScreens; phone?: boolean }) {
+  return (
+    <div className={phone ? "release-gallery release-gallery-phone" : "release-gallery release-gallery-mac"}>
+      {screens.map((screen) => (
+        <figure key={screen.file} className="release-shot">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={siteAssetPath(`/product/release/${screen.file}.webp`)} alt={screen.alt} width={phone ? 690 : 1440} height={phone ? 1500 : 932} loading="lazy" decoding="async" />
+          <figcaption>{screen.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export default function UpdatesPage() {
   return (
@@ -45,6 +72,11 @@ export default function UpdatesPage() {
             </article>
           ))}
         </div>
+        <div className="release-gallery-intro">
+          <p className="eyebrow"><span /> The Mac workspace</p>
+          <p>Actual release-candidate screenshots with fictional demo data.</p>
+        </div>
+        <ReleaseGallery screens={macScreens} />
       </section>
 
       <section className="compact-cta section-shell release-companion" id="iphone" aria-labelledby="iphone-release-title">
@@ -58,6 +90,15 @@ export default function UpdatesPage() {
           {isIPhoneAppStoreLive ? <SiteLink className="button" href={iPhoneAppStoreDestination} target="_blank" rel="external noopener noreferrer">Download for iPhone <ArrowIcon /></SiteLink> : <SiteLink className="button button-secondary" href="/features">Explore the Mac workspace <ArrowIcon /></SiteLink>}
           <SiteLink className="text-link" href="/support">Get support <ArrowIcon /></SiteLink>
         </div>
+      </section>
+
+      <section className="section-shell release-phone-preview" aria-labelledby="iphone-preview-title">
+        <div className="section-intro">
+          <p className="eyebrow"><span /> A closer look at iPhone</p>
+          <h2 id="iphone-preview-title">A few important things, within reach.</h2>
+          <p>Actual companion screenshots with fictional demo data. Forecast, Plan and Wealth help keep the picture in view.</p>
+        </div>
+        <ReleaseGallery screens={phoneScreens} phone />
       </section>
 
       <section className="download-footer-cta section-shell">
