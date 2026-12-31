@@ -7,8 +7,8 @@ const pages = [
   {
     route: "/updates",
     file: "updates.html",
-    title: "What\'s New in Capehelm | Product Updates",
-    description: "Follow Capehelm\'s Mac experience refinements and first iPhone companion release, including visual progress, clearer trends, and focused navigation.",
+    title: "What's New in Capehelm | Product Updates",
+    description: "Follow Capehelm's Mac experience refinements and first iPhone companion release, including visual progress, clearer trends, and focused navigation.",
     canonical: `${productionOrigin}/updates`,
   },
   {
