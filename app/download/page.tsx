@@ -7,7 +7,7 @@ import {
   SiteLink,
 } from "../../components/SiteShell";
 import { createPageMetadata } from "../../config/pageMetadata";
-import { siteAssetPath, siteConfig } from "../../config/site";
+import { iPhoneAppStoreDestination, isIPhoneAppStoreLive, siteAssetPath, siteConfig } from "../../config/site";
 
 export const metadata = createPageMetadata({
   title: "Download Capehelm for Mac | Capehelm",
@@ -80,6 +80,11 @@ export default function DownloadPage() {
           <h3>Your documents remain yours</h3>
           <p>Capehelm is designed around local application data and user-controlled Finance Documents rather than a hosted Capehelm financial account.</p>
         </article>
+      </section>
+
+      <section className="compact-cta section-shell" aria-labelledby="iphone-download-title">
+        <div><p className="eyebrow"><span /> {isIPhoneAppStoreLive ? "Available for iPhone" : "Coming to iPhone"}</p><h2 id="iphone-download-title">A focused companion to your Mac.</h2></div>
+        <div><p>One Capehelm subscription covers Mac and iPhone once both apps are available.</p>{isIPhoneAppStoreLive ? <SiteLink className="button" href={iPhoneAppStoreDestination}>Download for iPhone <ArrowIcon /></SiteLink> : <SiteLink className="text-link" href="/updates#iphone">Follow the iPhone release <ArrowIcon /></SiteLink>}</div>
       </section>
 
       <section className="download-footer-cta section-shell">
