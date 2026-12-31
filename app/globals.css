@@ -859,3 +859,14 @@ h1 em, h2 em { color: #91b7ff; font-style: normal; }
   font-size: 11px;
   line-height: 1.6;
 }
+
+/* Product updates — same compact dark engineering palette as the existing site. */
+.release-details { padding-block: 28px 64px; }
+.release-details .section-intro { margin-bottom: 30px; }
+.release-card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.release-card { padding: 26px; border: 1px solid rgba(151,181,226,.20); border-radius: 16px; background: linear-gradient(145deg,rgba(31,63,105,.30),rgba(8,17,32,.78)); }
+.release-index { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; border: 1px solid rgba(145,183,255,.4); border-radius: 9px; color: #b9d4ff; font-size: 13px; font-weight: 750; }
+.release-card h3 { margin: 20px 0 10px; color: #eaf1fb; font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
+.release-card p, .release-companion p:not(.eyebrow) { margin: 0; color: #a8b5c6; line-height: 1.65; }
+.release-companion p:not(.eyebrow) { margin-top: 16px; }
+@media(max-width: 800px) { .release-card-grid { grid-template-columns: minmax(0, 1fr); } .release-card { padding: 20px; } .release-details { padding-block: 16px 32px; } }
