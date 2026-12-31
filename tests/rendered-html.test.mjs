@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { isIPhoneAppStoreLive, releaseConfig } from "../config/site.ts";
 
 async function render(route = "/") {
   const relativePath = route === "/" ? "index.html" : `${route.slice(1)}.html`;
@@ -30,6 +31,7 @@ for (const [path, expected] of [
   ["/privacy", "Privacy Policy"],
   ["/support", "Capehelm Support"],
   ["/download", "Capehelm is available on the"],
+  ["/updates", "A clearer financial picture"],
   ["/personal-finance-for-mac", "Personal Finance Software"],
   ["/cash-flow-forecast", "Household Cash Flow"],
   ["/private-personal-finance", "Financial Data"],
@@ -275,7 +277,8 @@ test("FAQ answers all Task 9 purchase and support objections accurately", async 
   assert.match(visibleHtml, /Your Finance Document is not deleted, rewritten, migrated, or reset when a subscription expires/);
   assert.match(visibleHtml, /Eligible new subscribers can receive Apple(?:'|’|&#x27;)s native two-month introductory free trial with either option/);
   assert.match(visibleHtml, /macOS 14 Sonoma or later/);
-  assert.match(visibleHtml, /An iPhone or iPad companion is not currently offered/);
+  assert.match(visibleHtml, isIPhoneAppStoreLive ? /iPhone companion is available on the App Store/ : /first public iPhone companion release is being prepared/);
+  assert.match(visibleHtml, /One Capehelm subscription covers Mac and iPhone/);
   assert.match(visibleHtml, /mailto:support@capehelm\.com/);
   assert.match(visibleHtml, /No\. Please do not email your Finance Document, bank statements, transaction exports, backup archives/);
   assert.doesNotMatch(visibleHtml, /never uses the internet|every bank|direct bank connectivity exists|45[- ]day|Full Unlock|one[- ]time purchase/i);
@@ -291,7 +294,9 @@ test("FAQ is discoverable and public iPhone wording matches the release configur
   assert.match(download, /href="\/faq"/);
   assert.ok(pages.every((html) => /<footer[\s\S]*?href="\/faq"/.test(html)));
   assert.doesNotMatch(publicHtml, /selected companion workflows available on iPhone|The iPhone companion opens|Selected iPhone workflows/i);
-  assert.match(home, /Capehelm is focused on Mac/);
+  assert.match(home, isIPhoneAppStoreLive ? /Your financial picture on iPhone/ : /Coming to iPhone/);
+  assert.match(home, /href="\/updates"/);
+  assert.match(download, /One Capehelm subscription covers Mac and iPhone/);
   assert.match(download, /Available for Mac/);
 });
 
@@ -308,4 +313,13 @@ test("download page provides a complete live Mac App Store handoff", async () =>
   assert.match(html, /target="_blank"/);
   assert.match(html, /rel="external noopener noreferrer"/);
   assert.doesNotMatch(visibleHtml, /Coming Soon|not yet available|No release date announced|planned features/i);
+});
+
+ test("release page separates Mac and iPhone gates and preserves the canonical domain", async () => {
+  const html = await render("/updates");
+  assert.match(html, /https:\/\/capehelm\.com\/updates/);
+  assert.match(html, /One Capehelm subscription covers both platforms/);
+  assert.match(html, releaseConfig.macRefreshAvailable ? /Available on Mac · 1\.1\.1/ : /Upcoming Mac update/);
+  assert.match(html, isIPhoneAppStoreLive ? /First public iPhone release · 1\.1\.0/ : /Coming to iPhone/);
+  if (!isIPhoneAppStoreLive) assert.doesNotMatch(html, /Download for iPhone/);
 });
