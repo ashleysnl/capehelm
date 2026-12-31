@@ -89,6 +89,7 @@ export default function Home() {
             <SiteLink className="text-link" href="#forecast">Explore Capehelm <span aria-hidden="true">↓</span></SiteLink>
           </div>
           <p className="hero-supporting-line">2 months free for eligible new subscribers · Monthly or annual · No ads</p>
+          <p className="hero-release-link"><SiteLink className="text-link" href="/updates">{isIPhoneAppStoreLive ? "Meet Capehelm for iPhone and see what’s new" : releaseConfig.macRefreshAvailable ? "See the latest Mac update" : "Explore upcoming Mac and iPhone updates"} <ArrowIcon /></SiteLink></p>
         </div>
         <div className="hero-visual reveal reveal-late">
           <ProductScreenshot
