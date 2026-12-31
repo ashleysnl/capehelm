@@ -32,7 +32,7 @@ const expectedRoutes = [
 
 test("the support catalogue contains fourteen unique article slugs", async () => {
   const source = await readFile(new URL("../content/supportArticles.ts", import.meta.url), "utf8");
-  const slugs = [...source.matchAll(/^    slug: "([^"]+)",$/gm)].map((match) => match[1]);
+  const slugs = [...source.matchAll(/^ {4}slug: "([^"]+)",$/gm)].map((match) => match[1]);
 
   assert.equal(slugs.length, 14);
   assert.equal(new Set(slugs).size, 14);

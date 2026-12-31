@@ -39,8 +39,12 @@ for(const [u,html] of pages)for(const r of localReferences(html,u)) {const clean
 await pool([...assets],u=>check(u,async()=>{const r=await request(u);assert.equal(r.status,200,'asset must return 200 without redirect');assert.doesNotMatch(r.headers,/content-type:\s*text\/html/i,'asset returned HTML');}));
 const aliases=[[`${origin}/index.html?seo_check=1`,`${origin}/?seo_check=1`]];
 for(const u of urls)if(new URL(u).pathname!=='/')for(const suffix of ['/','.html','/index.html'])aliases.push([`${u}${suffix}?seo_check=1`,`${u}?seo_check=1`]);
+// Google discovered framework source-page identifiers from HTML hydration data.
+for (const path of ['/private-personal-finance','/guides/how-to-track-net-worth-without-bank-connections','/privacy','/features','/guides/share-household-finances-without-bank-passwords']) {
+  aliases.push([origin+path+'/page?seo_check=1',origin+path+'?seo_check=1']);
+}
 await pool(aliases,([u,target])=>check(u,()=>redirect(u,target)));
-await pool(['','/','.html'].map(s=>`${origin}/seo-check-does-not-exist-8ef217${s}`),u=>check(u,async()=>assert.equal((await request(u)).status,404,'unknown page must return genuine 404')));
+await pool(['','/','.html','/page'].map(s=>`${origin}/seo-check-does-not-exist-8ef217${s}`),u=>check(u,async()=>assert.equal((await request(u)).status,404,'unknown page must return genuine 404')));
 for(const [u,target] of [[`https://capehelm.ca/features?seo_check=1`,`${origin}/features?seo_check=1`],[`https://www.capehelm.com/features?seo_check=1`,`${origin}/features?seo_check=1`],[`http://capehelm.com/features`,`${origin}/features`],[`https://ashleysnl.github.io/capehelm/features`,`${origin}/features`]])await check(u,()=>redirect(u,target));
 console.log(JSON.stringify({pages:pages.size,assets:assets.size,aliases:aliases.length,breadcrumbs,failures},null,2));
 if(failures.length)process.exitCode=1;

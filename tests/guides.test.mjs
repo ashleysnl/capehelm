@@ -251,7 +251,7 @@ test("CSV analysis metadata and Article schema describe the canonical article", 
   const html = await readBuiltPage("guides/how-to-analyze-bank-transactions-csv.html");
   const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 
-  assert.match(html, /<title>How to Analyze Your Bank Transactions From a CSV File \| Capehelm<\/title>/);
+  assert.match(html, /<title>How to Analyze Bank Transactions From a CSV File \| Capehelm<\/title>/);
   assert.match(html, /<meta name="description" content="Learn how to analyze bank transactions from a CSV file/);
   assert.match(html, /<link rel="canonical" href="https:\/\/capehelm\.com\/guides\/how-to-analyze-bank-transactions-csv"/);
   assert.match(html, /<meta property="og:type" content="article"/);
@@ -393,8 +393,8 @@ test("recurring-charges metadata and Article schema describe the canonical artic
   const html = await readBuiltPage("guides/how-to-find-subscriptions-recurring-charges-bank-statement.html");
   const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 
-  assert.match(html, /<title>How to Find Subscriptions and Recurring Charges on Your Bank Statement \| Capehelm<\/title>/);
-  assert.match(html, /<meta name="description" content="Learn how to find subscriptions and recurring charges on bank or credit-card statements/);
+  assert.match(html, /<title>Find Subscriptions &amp; Recurring Bank Charges \| Capehelm<\/title>/);
+  assert.match(html, /<meta name="description" content="Find subscriptions and recurring charges on bank and credit-card statements/);
   assert.match(html, /<link rel="canonical" href="https:\/\/capehelm\.com\/guides\/how-to-find-subscriptions-recurring-charges-bank-statement"/);
   assert.match(html, /<meta property="og:type" content="article"/);
   assert.match(html, /<meta property="article:published_time" content="2026-10-01"/);
@@ -427,4 +427,23 @@ test("sinking funds guide is discoverable with actionable example and canonical 
   assert.match(html, new RegExp(`rel="canonical" href="https://capehelm\\.com${route}"`));
   assert.match(html, /"@type":"Article"/);
   assert.match(html, /does not automatically reserve money/);
+});
+
+
+test("SEO improvements answer actual search queries, expose useful links and preserve freshness dates", async () => {
+  const csv = await readBuiltPage("guides/how-to-analyze-bank-transactions-csv.html");
+  const recurring = await readBuiltPage("guides/how-to-find-subscriptions-recurring-charges-bank-statement.html");
+  const index = await readBuiltPage("guides.html");
+  const home = await readBuiltPage("index.html");
+  assert.match(csv, /Quick answer: how do I analyze bank transactions/);
+  assert.match(recurring, /Quick answer: how can I see my recurring payments/);
+  for (const html of [csv, recurring]) {
+    assert.match(html, /"dateModified":"2026-12-31"/);
+    assert.match(html, /article:modified_time/);
+    assert.match(html, /Updated/);
+  }
+  assert.match(index, /Analyze bank statement CSVs/);
+  assert.match(index, /Find recurring charges and subscriptions/);
+  assert.match(home, /href="\/download">Mac download and requirements/);
+  assert.doesNotMatch(home, /<p>\/(?:month|year)<\/p>/);
 });

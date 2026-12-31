@@ -9,6 +9,7 @@ type PageMetadataInput = {
   socialDescription?: string;
   openGraphType?: "website" | "article";
   publishedTime?: string;
+  modifiedTime?: string;
 };
 
 export const defaultSocialTitle = "Capehelm — Private Personal Finance for Mac";
@@ -25,6 +26,7 @@ export function createPageMetadata({
   socialDescription = description,
   openGraphType = "website",
   publishedTime,
+  modifiedTime,
 }: PageMetadataInput): Metadata {
   const url = `${productionSiteUrl}${path}`;
 
@@ -39,6 +41,7 @@ export function createPageMetadata({
       description: socialDescription,
       url,
       ...(openGraphType === "article" && publishedTime ? { publishedTime } : {}),
+      ...(openGraphType === "article" && modifiedTime ? { modifiedTime } : {}),
       images: [
         {
           url: socialImageUrl,

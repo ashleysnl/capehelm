@@ -111,6 +111,7 @@ export default function CashFlowForecastPage() {
           { href: "/personal-finance-for-mac", label: "See the complete Mac workspace", description: "Understand how Forecast fits with Budget, Trends and long-term planning." },
           { href: "/csv-bank-statement-import", label: "Import actual transactions", description: "Follow the local statement workflow that supports coverage review." },
           { href: "/features", label: "Explore all Capehelm features", description: "Review detailed capabilities across the full application." },
+          { href: "/guides/sinking-funds-annual-bills-canada", label: "Budget for annual bills before they’re due", description: "Calculate a savings contribution using the actual number of deposits available before each payment." },
         ]} />
 
         <LandingCta

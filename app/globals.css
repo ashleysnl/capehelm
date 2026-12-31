@@ -859,3 +859,7 @@ h1 em, h2 em { color: #91b7ff; font-style: normal; }
   font-size: 11px;
   line-height: 1.6;
 }
+
+@media (min-width: 701px) {
+  .landing-related > div:has(> a:nth-child(4):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

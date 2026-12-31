@@ -239,11 +239,11 @@ export default function Home() {
         </div>
         <div className="pricing-options" aria-label="Capehelm subscription options">
           <article>
-            <div><span>Monthly</span><strong><small>US$</small>4.99</strong><p>/month</p></div>
+            <div><span>Monthly</span><strong><small>US$</small>4.99</strong><p>per month</p></div>
             <span className="pricing-tier-note">Full Capehelm experience</span>
           </article>
           <article className="pricing-option-featured">
-            <div><span>Annual</span><strong><small>US$</small>49.99</strong><p>/year</p></div>
+            <div><span>Annual</span><strong><small>US$</small>49.99</strong><p>per year</p></div>
             <span className="pricing-tier-note">Full Capehelm experience</span>
           </article>
         </div>
